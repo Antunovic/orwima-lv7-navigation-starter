@@ -1,4 +1,4 @@
-package com.example.lv7
+package com.example.lv5
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -24,7 +24,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
@@ -38,8 +37,8 @@ import androidx.compose.ui.unit.dp
 
 @Preview
 @Composable
-fun TaskListScreen(onTaskClick: (Task) -> Unit = {}) {
-    var query by rememberSaveable { mutableStateOf("") }
+fun TaskListScreen() {
+    var query by remember { mutableStateOf("") }
     val tasks = remember { allTasks.toMutableStateList() }
 
     val visibleTasks = tasks.filter { it.title.contains(query, ignoreCase = true) }
@@ -83,7 +82,7 @@ fun TaskListScreen(onTaskClick: (Task) -> Unit = {}) {
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             items(visibleTasks, key = { it.id }) { task ->
-                TaskItem(task = task, onClick = { onTaskClick(task) })
+                TaskItem(task = task)
             }
         }
     }
@@ -119,9 +118,8 @@ fun TaskSummaryHeader(title: String, remaining: Int, progress: Float) {
 }
 
 @Composable
-fun TaskItem(task: Task, onClick: () -> Unit = {}) {
+fun TaskItem(task: Task) {
     Card(
-        onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
             containerColor = colorResource(R.color.task_background)

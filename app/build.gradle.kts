@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.lv7"
+    namespace = "com.example.lv5"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.lv7"
+        applicationId = "com.example.lv5"
         minSdk = 24
         targetSdk = 35
         versionCode = 1
@@ -38,7 +38,6 @@ dependencies {
     implementation(composeBom)
     implementation("androidx.core:core-ktx:1.16.0")
     implementation("androidx.activity:activity-compose:1.10.1")
-    implementation("androidx.navigation:navigation-compose:2.8.9")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")
