@@ -1,11 +1,11 @@
-package com.example.lv5.ui.theme
+package com.example.lv7.ui.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 
 @Composable
-fun Lv5Theme(content: @Composable () -> Unit) {
+fun Lv7Theme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = lightColorScheme(),
         content = content

@@ -1,4 +1,4 @@
-package com.example.lv5
+package com.example.lv7
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
